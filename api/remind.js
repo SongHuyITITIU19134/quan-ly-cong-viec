@@ -1,18 +1,10 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
-import { cert, getApps, initializeApp } from 'firebase-admin/app'
-import { getFirestore } from 'firebase-admin/firestore'
+import { calendar, database } from '../scripts/zalo-data.mjs'
 import { createZaloBot } from '../scripts/zalo-bot.mjs'
 
 const required = ['FIREBASE_SERVICE_ACCOUNT', 'REMINDER_UID', 'ZALO_BOT_TOKEN', 'ZALO_CHAT_ID', 'CRON_SECRET']
 const dayMs = 86_400_000
-const calendar = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short' })
 const digest = value => createHash('sha256').update(value).digest()
-
-function database(account) {
-  const name = 'zalo-reminders'
-  const app = getApps().find(item => item.name === name) ?? initializeApp({ credential: cert(JSON.parse(account)) }, name)
-  return getFirestore(app)
-}
 
 export default async function remind(req, res) {
   const failure = status => res.status(status).json({ sent: 0, errors: 1 })

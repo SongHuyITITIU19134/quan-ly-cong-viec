@@ -23,6 +23,7 @@ export function createZaloBot(token, fetchImpl = globalThis.fetch) {
   }
 
   return {
+    setWebhook: (url, secret) => request('setWebhook', { url, secret_token: secret }),
     getMe: () => request('getMe', {}),
     getUpdates: (timeout, signal) => request('getUpdates', { timeout: String(timeout) }, signal),
     sendMessage: (chatId, text) => request('sendMessage', { chat_id: chatId, text })
