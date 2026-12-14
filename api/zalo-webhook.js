@@ -1,4 +1,5 @@
 import { timingSafeEqual, createHash } from 'node:crypto'
+import { createFromMessage } from '../scripts/zalo-create.mjs'
 import { createZaloBot } from '../scripts/zalo-bot.mjs'
 import { calendar, database } from '../scripts/zalo-data.mjs'
 
@@ -47,8 +48,10 @@ export default async function webhook(req, res) {
 
   try {
     const command = message.text.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/gu, ' ')
-    let reply = 'Bạn có thể hỏi “hôm nay”, “tuần này” hoặc “quá hạn”.'
-    if (headings.has(command)) {
+    let reply = 'Bạn có thể hỏi “hôm nay”, “tuần này”, “quá hạn” hoặc gửi “thêm việc <tên việc>”.'
+    if (/^them viec(?:$|[:\s])/u.test(command)) {
+      reply = await createFromMessage(message, env)
+    } else if (headings.has(command)) {
       const tasks = database(env.FIREBASE_SERVICE_ACCOUNT).collection('users').doc(env.REMINDER_UID).collection('tasks')
       const snapshot = await taskQuery(tasks, command, calendar.format(Date.now())).get()
       const matches = snapshot.docs.map(doc => doc.data()).filter(task =>

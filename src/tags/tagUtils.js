@@ -1,4 +1,4 @@
-import { TAG_MAX, TAGS_PER_ITEM } from '@/lib/limits'
+import { TAG_MAX, TAGS_PER_ITEM } from '../lib/limits.js'
 
 export const TAG_HUES=[8,24,42,75,135,168,195,220,248,275,315,340]
 export const TAG_COLOR_NAMES=['Đỏ san hô','Cam','Hổ phách','Chanh','Lục','Ngọc','Xanh trời','Lam','Chàm','Tím','Hồng','Hoa hồng']

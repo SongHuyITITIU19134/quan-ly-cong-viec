@@ -118,7 +118,7 @@ it('gửi lỗi thì xóa dấu đã gửi để thử lại', async () => {
   expect((await call()).json).toHaveBeenCalledWith({ sent: 1, errors: 0 })
 })
 
-const item = fields => ({ data: () => ({ status: 'todo', title: 'Việc mẫu', ...fields }) })
+const item = fields => ({ id: 'app-task', data: () => ({ status: 'todo', title: 'Việc mẫu', ...fields }) })
 const clock = time => vi.setSystemTime(new Date('2026-12-14T' + time + ':00+07:00'))
 
 it('lần đầu chỉ đặt mốc, sau đó gộp tối đa 10 dòng và bỏ việc Zalo', async () => {
@@ -129,7 +129,8 @@ it('lần đầu chỉ đặt mốc, sau đó gộp tối đa 10 dòng và bỏ 
   expect(sendMessage).not.toHaveBeenCalled()
   clock('10:05')
   const createdAt = '2026-12-14T03:01:00.000Z'
-  docs.push(item({ createdAt, source: 'zalo', title: 'Từ bot' }))
+  records.set('zalo-test', { createdAt })
+  docs.push({ ...item({ createdAt, title: 'Từ bot' }), id: 'zalo-test' })
   docs.push(...Array.from({ length: 12 }, (_, i) => item({ createdAt, title: 'Tên ' + i })))
   await Promise.all([call(), call()])
   clock('10:10')
@@ -187,4 +188,12 @@ it('báo cáo lỗi vẫn gửi nhắc việc và có thể thử lại', async 
   expect((await call()).json).toHaveBeenCalledWith({ sent: 1, errors: 1 })
   expect((await call()).json).toHaveBeenCalledWith({ sent: 1, errors: 0 })
   expect(sendMessage).toHaveBeenCalledTimes(3)
+})
+
+it('việc có ID bắt đầu bằng zalo- nhưng thiếu dấu serverState vẫn được báo', async () => {
+  clock('10:00')
+  await call()
+  docs = [{ ...item({ createdAt: '2026-12-14T03:01:00.000Z' }), id: 'zalo-import' }]
+  clock('10:05')
+  expect((await call()).json).toHaveBeenCalledWith({ sent: 1, errors: 0 })
 })

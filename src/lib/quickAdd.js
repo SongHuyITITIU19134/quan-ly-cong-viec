@@ -1,4 +1,4 @@
-import { addCalendarDays } from './recurrence'
+import { addCalendarDays } from './recurrence.js'
 
 const priorities={thấp:'low',thap:'low',vừa:'medium',vua:'medium',cao:'high',gấp:'urgent',gap:'urgent'}
 const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()

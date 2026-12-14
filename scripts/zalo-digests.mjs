@@ -42,7 +42,14 @@ export async function newTasks({ tasks, state, now, send }) {
   const { through, busyUntil } = snapshot.data()
   if (through >= until || busyUntil > now) return 0
   const result = await tasks.where('createdAt', '>', through).where('createdAt', '<=', until).get()
-  const items = result.docs.map(doc => doc.data()).filter(task => task.source !== 'zalo')
+  const items = []
+  for (const doc of result.docs) {
+    if (doc.id.startsWith('zalo-')) {
+      const marker = await state.doc(doc.id).get()
+      if (marker.exists) continue
+    }
+    items.push(doc.data())
+  }
   const version = { lastUpdateTime: snapshot.updateTime }
   if (!items.length) {
     await claim(() => cursor.update({ through: until }, version))
