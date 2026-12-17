@@ -1,8 +1,11 @@
+import { vi } from '@/i18n/vi'
+
 export const searchText=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/gu,'').replace(/đ/gu,'d').replace(/Đ/gu,'D').toLocaleLowerCase('vi').trim()
 
 export function paletteItems(data={}){
   const fixed=[
     {id:'nav-dashboard',label:'Tổng quan',group:'Điều hướng',to:'/'},{id:'nav-tasks',label:'Công việc',group:'Điều hướng',to:'/cong-viec'},{id:'nav-calendar',label:'Lịch',group:'Điều hướng',to:'/lich'},{id:'nav-trips',label:'Công tác',group:'Điều hướng',to:'/cong-tac'},{id:'nav-notes',label:'Sổ tay',group:'Điều hướng',to:'/so-tay'},{id:'nav-settings',label:'Cài đặt',group:'Điều hướng',to:'/cai-dat'},
+    {id:'nav-expenses',label:vi.expenses.title,group:vi.expenses.navigation,to:'/chi-tieu'},
     {id:'create-task',label:'Tạo nhiệm vụ',group:'Tạo mới',action:'task'},{id:'create-note',label:'Tạo ghi chú',group:'Tạo mới',to:'/so-tay?new=note'},{id:'create-trip',label:'Tạo chuyến công tác',group:'Tạo mới',to:'/cong-tac?new=trip'},{id:'theme',label:'Đổi giao diện sáng / tối',group:'Thao tác',action:'theme'},
   ]
   const dynamic=[

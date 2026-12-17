@@ -170,7 +170,7 @@ body { min-width: 320px; height: 100%; overflow: hidden; background: var(--bg); 
     justify-content:center;
     width:auto;
     min-height:44px;
-    padding-inline:clamp(7px,.85vw,14px);
+    padding-inline:clamp(6px,.64vw,12px);
     gap:6px;
     border-radius:var(--radius-pill);
   }
@@ -203,8 +203,8 @@ body { min-width: 320px; height: 100%; overflow: hidden; background: var(--bg); 
   .global-search:focus-within + .topbar-button { margin-left:50px; }
   .global-search:focus-within input { cursor:text; }
 }
-@media (min-width:1280px) and (max-width:1379px) {
-  .shell-nav-link { padding-inline:7px; gap:4px; }
+@media (min-width:1280px) and (max-width:1419px) {
+  .shell-nav-link { padding-inline:6px; gap:4px; }
   .shell-create-menu .popover-trigger { width:44px; padding:0; }
   .shell-create-menu .popover-trigger span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
 }

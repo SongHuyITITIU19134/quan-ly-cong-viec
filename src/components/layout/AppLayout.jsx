@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   Bell, CalendarCheck, CalendarDays, ContactRound, Download, GitBranch, LayoutDashboard, ListTodo, LogOut, Moon, MoreHorizontal, NotebookTabs,
-  Plane, Plus, Search, Settings, Sparkles, Sun,
+  Plane, Plus, Search, Settings, Sparkles, Sun, Wallet,
 } from 'lucide-react'
 import { vi } from '@/i18n/vi'
-import { Popover } from '@/components/ui'
+import { LoadingState, Popover } from '@/components/ui'
 import CreateCombo from '@/components/create/CreateCombo'
 import { useTheme } from '@/hooks/useTheme'
 import { useData } from '@/hooks/useData'
@@ -28,9 +28,10 @@ const links = [
   ['/danh-ba', vi.nav.contacts, ContactRound],
   ['/so-do', vi.nav.mindMap, GitBranch],
   ['/so-tay', vi.nav.notebooks, NotebookTabs],
+  ['/chi-tieu', vi.expenses.title, Wallet],
 ]
 const mobileLinks = [links[0],links[1],links[2],links[6]]
-const moreLinks = [links[3],links[4],links[5]]
+const moreLinks = [links[3],links[4],links[5],links[7]]
 
 function AppLink({item,onNavigate,className='shell-nav-link',role}) {
   const[to,label,Icon]=item
@@ -210,7 +211,9 @@ export default function AppLayout(){
         {error&&<div className="global-error" role="alert"><span>{error}</span><button onClick={()=>setError(null)}>{vi.action.close}</button></div>}
         {emailNeedsVerification&&<section className="verification-banner" aria-label={vi.auth.verifyTitle}><div><strong>{vi.auth.verifyTitle}</strong><p>{vi.auth.verifyDescription}</p></div><div><button type="button" onClick={resendEmail}>{vi.auth.resend}</button><button type="button" onClick={confirmEmail}>{vi.auth.verified}</button></div></section>}
         {importOffer&&<section className="cloud-import-banner" aria-label={vi.shell.localImport}><div><strong>{vi.auth.importTitle}</strong><p>{vi.auth.importDescription}</p></div><div><button type="button" disabled={importBusy} onClick={skipImport}>{vi.auth.skip}</button><button type="button" disabled={importBusy} onClick={importLocal}>{importBusy?vi.auth.importing:vi.auth.import}</button></div></section>}
-        <div className="route-content" key={location.pathname}><Outlet/></div>
+        <Suspense fallback={<LoadingState/>}>
+          <div className="route-content" key={location.pathname}><Outlet/></div>
+        </Suspense>
       </main>
     </div>
 

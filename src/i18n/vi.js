@@ -1,4 +1,23 @@
 export const vi = {
+  expenses: {
+    title:'Chi tiêu', navigation:'Điều hướng', add:'Thêm khoản chi', edit:'Sửa khoản chi', remove:'Xóa khoản chi',
+    description:'Theo dõi các khoản chi và ngân sách theo tháng.',
+    local:'Chỉ lưu trên trình duyệt này, tách riêng theo tài khoản. Chi tiêu không đồng bộ hoặc đi kèm bản sao lưu công việc.',
+    amount:'Số tiền (₫)', name:'Tên khoản chi', category:'Danh mục', date:'Ngày chi', budget:'Ngân sách',
+    limit:'Ngân sách tháng (₫)', clearBudget:'Để trống rồi lưu để bỏ ngân sách tháng này.', save:'Lưu',
+    total:'Đã chi', left:'Còn lại', over:'Vượt ngân sách', unset:'Chưa đặt', perMonth:'Chi theo danh mục',
+    records:'Các khoản chi', month:'Chọn tháng', previous:'Tháng trước', next:'Tháng sau', current:'Tháng này',
+    search:'Tìm khoản chi', all:'Tất cả danh mục', summary:n=>`${n} khoản chi`,
+    empty:'Chưa có khoản chi', hint:'Thêm khoản chi đầu tiên để theo dõi chi tiêu tháng này.',
+    noMatch:'Không tìm thấy khoản chi', clear:'Xóa bộ lọc', noData:'Biểu đồ sẽ xuất hiện khi bạn thêm khoản chi.',
+    categories:{food:'Ăn uống',travel:'Đi lại',home:'Nhà ở',shopping:'Mua sắm',health:'Sức khỏe',fun:'Giải trí',other:'Khác'},
+    invalid:'Nhập số tiền nguyên từ 1 đến 999.999.999.999 ₫.', required:'Nhập tên khoản chi.',
+    failed:'Không lưu được. Hãy kiểm tra dung lượng và quyền lưu trữ của trình duyệt.',
+    corrupt:'Không đọc được dữ liệu chi tiêu. Dữ liệu gốc vẫn được giữ nguyên.',
+    changed:'Dữ liệu đã thay đổi ở thẻ khác. Hãy đóng hộp thoại và kiểm tra lại.',
+    editLabel:name=>`Sửa ${name}`, removeLabel:name=>`Xóa ${name}`,
+    confirm:(name,value)=>`Xóa khoản “${name}” trị giá ${value}?`,
+  },
   appName: 'Nhịp việc', tagline: 'Công việc rõ ràng, lịch trình thảnh thơi',
   projects: { running:'Đang thực hiện',archived:'Đã lưu trữ',autoWaiting:'Tất cả nhiệm vụ đã hoàn thành, dự án đang chờ phản hồi.',derivedSaveHint:'Trạng thái chờ phản hồi được tính tự động; lưu thông tin khác sẽ giữ nguyên trạng thái nền của dự án.' },
   dashboard: {
