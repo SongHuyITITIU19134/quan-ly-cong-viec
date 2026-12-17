@@ -599,7 +599,7 @@ vi.generated={
   TaskForm_36_45:'15 phút',
   TaskForm_36_46:'1 giờ',
   TaskForm_36_47:'1 ngày',
-  TaskForm_36_48:'Chỉ nhắc khi ứng dụng đang mở.',
+  TaskForm_36_48:'Ứng dụng nhắc khi đang mở. Nhắc qua Zalo chỉ dành cho chủ ứng dụng.',
   TaskForm_40_49:'Đang lưu…',
   CommandPalette_12_0:'Bảng lệnh',
   CommandPalette_12_1:'Tìm lệnh hoặc dữ liệu',
