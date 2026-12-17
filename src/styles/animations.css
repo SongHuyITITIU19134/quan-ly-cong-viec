@@ -2,16 +2,15 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pop { from { opacity:0; transform:scale(.98); } to { opacity:1; transform:scale(1); } }
 @keyframes popover-enter { from { opacity:0; transform:scale(.96); } to { opacity:1; transform:scale(1); } }
-@keyframes page-enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-@keyframes ui-rise { from { opacity:0; transform:translateY(10px); } }
+@keyframes page-enter { from { opacity:0; transform:translateY(6px); } }
+@keyframes ui-rise { from { opacity:0; translate:0 10px; } }
 @keyframes ui-drop { from { opacity:0; transform:translateY(-6px); } }
 @keyframes content-enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-@keyframes panel-enter { from { opacity:0; transform:translateX(8px); } to { opacity:1; transform:translateX(0); } }
+@keyframes panel-enter { from { opacity:0; transform:translateX(6px); } }
 @keyframes toast-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes draw-line { from { stroke-dashoffset: 1200; } to { stroke-dashoffset: 0; } }
 @keyframes grow-bar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes draw-donut { from { transform: rotate(-105deg) scale(.86); opacity: 0; } to { transform: rotate(0) scale(1); opacity: 1; } }
-@keyframes progress-enter { from { transform: scaleX(0); } to { transform: scaleX(var(--progress-scale,0)); } }
 @keyframes end-pulse { 50% { opacity: .58; transform: scale(1.45); } }
 @keyframes bell-ring { 0%,100% { transform: rotate(0); } 25% { transform: rotate(10deg); } 50% { transform: rotate(-9deg); } 75% { transform: rotate(5deg); } }
 @keyframes slide-next { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
@@ -24,16 +23,21 @@
 ::view-transition-group(dock-active) { animation-duration: var(--motion-base); animation-timing-function: var(--ease-out-expo); }
 .dock-link.active { view-transition-name: dock-active; }
 
-@keyframes page-exit { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes page-exit { to { opacity:0; } }
 
 ::view-transition { pointer-events:none; }
 @media(prefers-reduced-motion:no-preference) {
   .shell-sidebar,.shell-topbar,.mobile-header { animation:ui-drop var(--ui-enter) var(--ease-out-expo) backwards; }
   .mobile-tabs { animation:ui-rise var(--ui-panel) var(--ease-out-expo) backwards; }
-  .page:not(:has(.tasks-view-content,.project-grid,.trip-grid,.contacts-grid,.notebook-grid,.settings-grid)) {
+  .page:not(:has(.tasks-view-content,.project-grid,.trip-grid,.contacts-grid,.notebook-grid,.settings-grid,.dashboard-layout,.calendar-days)) {
     animation:page-enter var(--ui-enter) var(--ease-out-expo) backwards;
   }
-  :root:active-view-transition .page { animation:none; }
+  /* Keep the entry animation clock running under the native transition so it never restarts on reveal. */
+  :root:active-view-transition :is(.page,.tasks-view-content,.dashboard-panel-content,.calendar-days) {
+    opacity:1!important;
+    transform:none!important;
+    translate:none!important;
+  }
   :is(.project-grid,.trip-grid,.contacts-grid,.notebook-grid,.settings-grid) > :nth-child(-n+6):not(.empty) {
     animation:ui-rise var(--ui-enter) var(--ease-out-expo) backwards;
     animation-delay:calc(var(--ui-order,0) * var(--ui-stagger));
@@ -53,24 +57,31 @@
     box-shadow:var(--shadow-hard-hover);
   }
 }
-.modal { animation: pop var(--ui-dialog) var(--ease-out-expo) both; }
-.modal-backdrop { animation: fade-in var(--motion-fast) ease-out both; }
+.modal { animation: pop var(--ui-dialog) var(--ease-out-expo) backwards; }
+.modal-backdrop { background:transparent; }
+.modal-backdrop::before {
+  content:''; position:absolute; z-index:-1; inset:0; pointer-events:none; background:var(--overlay);
+  animation:fade-in var(--motion-fast) ease-out backwards;
+}
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-.toast { animation: toast-enter var(--motion-base) var(--ease-out-expo) both; }
+.toast { animation: toast-enter var(--motion-base) var(--ease-out-expo) backwards; }
 .toast:hover::after,.toast:focus-within::after { animation-play-state: paused; }
 .completion-line { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: draw-line var(--motion-chart) var(--ease-out-expo) forwards; }
 .chart-end { transform-box: fill-box; transform-origin: center; animation: end-pulse 1.8s ease-in-out var(--motion-chart) infinite; }
 .mini-bar,.mini-columns i { transform-origin: bottom; animation: grow-bar var(--motion-chart) var(--ease-out-expo) both; }
 .donut-chart { animation: draw-donut var(--motion-chart) var(--ease-out-expo) both; }
-.progress>span { animation: progress-enter var(--motion-slow) var(--ease-out-expo) both; }
+.progress>span { transition:transform var(--motion-slow) var(--ease-out-expo); }
+@starting-style {
+  .progress>span { transform:scaleX(0); }
+}
 .notification-button.has-alert>svg { transform-origin: top center; animation: bell-ring var(--motion-slow) var(--ease-spring) .35s 1; }
-.calendar-days.slide-next { animation: slide-next var(--motion-base) var(--ease-out-expo) both; }
-.calendar-days.slide-previous { animation: slide-previous var(--motion-base) var(--ease-out-expo) both; }
-.calendar-days.slide-today { animation: fade-in var(--motion-fast) ease-out both; }
+.calendar-days.slide-next { animation: slide-next var(--ui-enter) var(--ease-out-expo) backwards; }
+.calendar-days.slide-previous { animation: slide-previous var(--ui-enter) var(--ease-out-expo) backwards; }
+.calendar-days.slide-today { animation: fade-in var(--ui-enter) ease-out backwards; }
 .task-card.is-complete .task-title,.table-wrap tr.is-complete .link-button,.focus-task:has(input:checked)>span { text-decoration: none; background: linear-gradient(currentColor,currentColor) 0 55% / 100% 1.5px no-repeat; animation: strike var(--motion-slow) var(--ease-out-expo) both; }
 .task-card.is-complete { opacity: .68; }
 .spin { animation: spin 1s linear infinite; }
-.skeleton { position: relative; overflow: hidden; background: var(--color-surface); }
+.skeleton { position:relative; overflow:hidden; background:var(--color-surface); animation:none; }
 .skeleton::after { position: absolute; inset: 0; background: linear-gradient(90deg,transparent,rgb(255 255 255 / 65%),transparent); content: ''; transform: translateX(-100%); animation: shimmer 1.4s linear infinite; }
 .trip-strip[class*='label-theme-'] { background: var(--label-bg); color: var(--label-ink); }
 

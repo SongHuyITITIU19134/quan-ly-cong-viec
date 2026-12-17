@@ -9,8 +9,10 @@
 .tasks-filter-chips { display:flex; flex-wrap:wrap; gap:var(--space-2); margin-bottom:var(--space-3); }
 .tasks-filter-chips .chip { justify-content:center; transition:background-color var(--ease),color var(--ease),transform var(--ease); }
 .tasks-filter-chips .chip.active { background:var(--ink); color:var(--bg); }
-.tasks-filter-chips .chip:active,.task-view-tabs button:active { transform:scale(.98); }
-.tasks-view-content:not(:has(.project-grid)) { animation:ui-rise var(--ui-enter) var(--ease-out-expo) backwards; }
+@media(prefers-reduced-motion:no-preference) {
+  .tasks-filter-chips .chip:active,.task-view-tabs button:active { transform:scale(.98); }
+  .tasks-view-content:not(:has(.project-grid)) { animation:ui-rise var(--ui-enter) var(--ease-out-expo) backwards; }
+}
 .task-toolbar {
   display:grid;
   --task-tracks:minmax(220px,1fr) repeat(3,minmax(120px,.45fr)) minmax(155px,.58fr) minmax(175px,.6fr);
@@ -142,8 +144,10 @@
 .project-solid-card.is-done h3 { color:var(--text-2); }
 .project-grid .project-solid-card:focus-within { outline:1px solid var(--ink); }
 .task-card:focus-within { border-color:var(--ink); }
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .task-card:not(.kanban-task-shell[draggable] .task-card):hover { transform:translateY(-2px); box-shadow:var(--shadow-hard-hover); }
+}
 @media(hover:hover) and (pointer:fine) {
-  .task-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-hard-hover); }
   .tasks-filter-chips .chip:not(.active):hover,.task-view-tabs button:not([aria-selected='true']):hover { color:var(--ink); background:var(--surface-hover); }
 }
 .project-colors { margin:0; border:0; padding:0; }
