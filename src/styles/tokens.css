@@ -88,7 +88,7 @@
   --fs-md: 17px;
   --fs-lg: 20px;
   --fs-xl: 24px;
-  --fs-h1: clamp(32px, 3vw, 36px);
+  --fs-h1: clamp(28px, 2.6vw, 38px);
   --fs-kpi: clamp(36px, 4vw, 40px);
   --lh-tight: 1.4;
   --lh-base: 1.5;
@@ -127,11 +127,22 @@
   --shadow-soft: 0 8px 30px rgb(0 0 0 / 6%);
 
   /* Motion */
-  --motion-instant: 120ms;
+  --ui-gap: var(--space-4);
+  --ui-gutter: 28px;
+  --ui-inset: 10px;
+  --ui-width: 1480px;
+  --ui-shadow: inset 0 0 0 1px var(--line), 0 14px 32px -22px rgb(0 0 0 / 22%);
+  --ui-hover: 200ms;
+  --ui-enter: 320ms;
+  --ui-stagger: 30ms;
+  --ui-dialog: 300ms;
+  --ui-panel: 340ms;
+  --ui-close: 160ms;
+  --motion-instant: 150ms;
   --motion-fast: 180ms;
   --motion-base: 180ms;
-  --motion-slow: 600ms;
-  --motion-chart: 600ms;
+  --motion-slow: 400ms;
+  --motion-chart: 440ms;
   --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
   --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
   --stagger-step: 40ms;
@@ -302,8 +313,20 @@
   --trip-bg: #253d35;
 }
 
+@media (max-width: 1279px) {
+  :root { --ui-gap: var(--space-3); --ui-gutter: 18px; }
+}
+@media (max-width: 767px) {
+  :root { --ui-gutter: 14px; }
+}
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --ui-enter: 1ms;
+    --ui-stagger: 0ms;
+    --ui-hover: 1ms;
+    --ui-dialog: 1ms;
+    --ui-panel: 1ms;
+    --ui-close: 1ms;
     --motion-instant: 1ms;
     --motion-fast: 1ms;
     --motion-base: 1ms;

@@ -121,7 +121,7 @@ export default function TasksPage() {
   onClick={()=>filters.toggleParamValue('status',filters.status,key)}
 >{vi.status[key]}</Chip>)}
 </div>
-    <div className="toolbar">
+    <div className="toolbar task-toolbar">
 <div className="search">
 <Search size={18} />
 <input

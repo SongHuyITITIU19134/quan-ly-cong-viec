@@ -3,7 +3,8 @@
 @keyframes pop { from { opacity:0; transform:scale(.98); } to { opacity:1; transform:scale(1); } }
 @keyframes popover-enter { from { opacity:0; transform:scale(.96); } to { opacity:1; transform:scale(1); } }
 @keyframes page-enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-@keyframes route-enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes ui-rise { from { opacity:0; transform:translateY(10px); } }
+@keyframes ui-drop { from { opacity:0; transform:translateY(-6px); } }
 @keyframes content-enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 @keyframes panel-enter { from { opacity:0; transform:translateX(8px); } to { opacity:1; transform:translateX(0); } }
 @keyframes toast-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
@@ -19,14 +20,40 @@
 
 ::view-transition-old(root),::view-transition-new(root) { animation: none; }
 ::view-transition-old(main-content) { animation: var(--motion-instant) var(--ease-out-expo) both page-exit; }
-::view-transition-new(main-content) { animation: var(--motion-fast) var(--ease-out-expo) both page-enter; }
+::view-transition-new(main-content) { animation: var(--ui-enter) var(--ease-out-expo) both page-enter; }
 ::view-transition-group(dock-active) { animation-duration: var(--motion-base); animation-timing-function: var(--ease-out-expo); }
 .dock-link.active { view-transition-name: dock-active; }
 
 @keyframes page-exit { to { opacity: 0; transform: translateY(-6px); } }
 
-.page { animation: page-enter var(--motion-base) var(--ease-out-expo) both; }
-.modal { animation: pop var(--motion-base) var(--ease-out-expo) both; }
+::view-transition { pointer-events:none; }
+@media(prefers-reduced-motion:no-preference) {
+  .shell-sidebar,.shell-topbar,.mobile-header { animation:ui-drop var(--ui-enter) var(--ease-out-expo) backwards; }
+  .mobile-tabs { animation:ui-rise var(--ui-panel) var(--ease-out-expo) backwards; }
+  .page:not(:has(.tasks-view-content,.project-grid,.trip-grid,.contacts-grid,.notebook-grid,.settings-grid)) {
+    animation:page-enter var(--ui-enter) var(--ease-out-expo) backwards;
+  }
+  :root:active-view-transition .page { animation:none; }
+  :is(.project-grid,.trip-grid,.contacts-grid,.notebook-grid,.settings-grid) > :nth-child(-n+6):not(.empty) {
+    animation:ui-rise var(--ui-enter) var(--ease-out-expo) backwards;
+    animation-delay:calc(var(--ui-order,0) * var(--ui-stagger));
+    &:nth-child(2) { --ui-order:1; }
+    &:nth-child(3) { --ui-order:2; }
+    &:nth-child(4) { --ui-order:3; }
+    &:nth-child(5) { --ui-order:4; }
+    &:nth-child(6) { --ui-order:5; }
+  }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :is(.project-solid-card,.trip-tile,.contact-card,.notebook-card) {
+    transition:transform var(--ui-hover) var(--ease-out-expo),box-shadow var(--ui-hover) var(--ease-out-expo);
+  }
+  :is(.project-solid-card,.trip-tile,.contact-card,.notebook-card):hover {
+    transform:translateY(-2px);
+    box-shadow:var(--shadow-hard-hover);
+  }
+}
+.modal { animation: pop var(--ui-dialog) var(--ease-out-expo) both; }
 .modal-backdrop { animation: fade-in var(--motion-fast) ease-out both; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 .toast { animation: toast-enter var(--motion-base) var(--ease-out-expo) both; }
@@ -52,7 +79,15 @@
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after { scroll-behavior: auto!important; animation-duration: .01ms!important; animation-delay: 0ms!important; animation-iteration-count: 1!important; transition-duration: .01ms!important; }
   ::view-transition-old(root),::view-transition-new(root),::view-transition-old(main-content),::view-transition-new(main-content),::view-transition-group(*) { animation: none!important; }
-  .page,.route-content,.tasks-view-content,.dashboard-panel-content,.settings-card,.popover-panel,.modal,.modal-backdrop,.toast,.completion-line,.chart-end,.mini-bar,.mini-columns i,.donut-chart,.progress>span,.notification-button.has-alert>svg,.calendar-days,.task-card.is-complete .task-title,.table-wrap tr.is-complete .link-button,.focus-task:has(input:checked)>span { animation:none!important; transform:none!important; transition:none!important; }
+  .page,.route-content,.tasks-view-content,.dashboard-panel-content,
+  .settings-card,.popover-panel,.modal,.modal-backdrop,.toast,.completion-line,.chart-end,
+  .mini-bar,.mini-columns i,.donut-chart,.notification-button.has-alert>svg,.calendar-days,
+  .task-card.is-complete .task-title,.table-wrap tr.is-complete .link-button,.focus-task:has(input:checked)>span {
+    animation:none!important;
+    transform:none!important;
+    transition:none!important;
+  }
+  .progress>span { animation:none; transition:none; }
   .completion-line { stroke-dashoffset: 0; }
   .skeleton::after { display: none; }
 }

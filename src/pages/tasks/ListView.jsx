@@ -45,12 +45,11 @@ export default function ListView({
 <CompleteToggle checked={task.status === 'done'} onChange={checked => changeStatus(task, checked ? 'done' : 'todo')} label={task.title} showLabel />
 <button className="link-button" onClick={() => setEditing(task)}>{task.title}</button>
 </div>
-<TaskTags className="task-tags-mobile" tags={task.tags} registry={tagRegistry} selected={tagFilters} onToggle={toggleTag} />
 </td>
-<td className="tags-column">
+<td className="tags-column" data-label={vi.generated.ListView_29_1}>
 <TaskTags tags={task.tags} registry={tagRegistry} selected={tagFilters} onToggle={toggleTag} />
 </td>
-<td>
+<td data-label={vi.generated.ListView_30_2}>
 <StatusBadge value={task.status} />
 <select
   aria-label={vi.generated.ListView_53_8(task.title)}
@@ -58,16 +57,16 @@ export default function ListView({
   onChange={event=>changeStatus(task,event.target.value)}
 >{STATUS_KEYS.map(key=><option value={key} key={key}>{vi.status[key]}</option>)}</select>
 </td>
-<td>
+<td data-label={vi.generated.ListView_31_3}>
 <PriorityBadge value={task.priority} />
 </td>
-<td><span className={due==='overdue'?'overdue-date':''}>{formatDate(task.dueDate)}</span>
+<td data-label={vi.generated.ListView_32_4}><span className={due==='overdue'?'overdue-date':''}>{formatDate(task.dueDate)}</span>
 {['overdue','today','soon'].includes(due)&&<StatusBadge value={due}/>}</td>
-<td className="progress-cell">
+<td className="progress-cell" data-label={vi.generated.ListView_33_5}>
 <ProgressBar value={taskProgress(task)} label={false} />
 <small>{taskProgress(task)}%</small>
 </td>
-<td>{data.contacts.find(contact => contact.id === task.assigneeId)?.fullName}</td>
+<td data-label={vi.generated.ListView_34_6}>{data.contacts.find(contact => contact.id === task.assigneeId)?.fullName}</td>
 <td>
 <button className="text-danger icon-hit" aria-label={vi.generated.ListView_68_9(task.title)} onClick={() => setConfirm(task)}>
 <Trash2 size={16} />

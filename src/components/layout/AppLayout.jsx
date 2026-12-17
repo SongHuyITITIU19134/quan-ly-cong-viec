@@ -189,6 +189,7 @@ export default function AppLayout(){
         <button type="button" role="menuitem" onClick={event=>openPalette('',event.currentTarget)}><Search size={18}/><span>{vi.action.search}</span></button>
         {moreLinks.map(item=><AppLink key={item[0]} item={item} onNavigate={navigate} className="mobile-menu-link" role="menuitem"/>)}
         <AppLink item={['/cai-dat',vi.nav.settings,Settings]} onNavigate={navigate} className="mobile-menu-link" role="menuitem"/>
+        {canInstall&&<button type="button" role="menuitem" onClick={install}><Download size={18}/><span>{vi.shell.install}</span></button>}
         {accountMenu}
       </Popover>
     </header>

@@ -18,7 +18,7 @@
   cursor: pointer;
   touch-action: manipulation;
   isolation: isolate;
-  transition: background-color 150ms, transform 150ms, box-shadow 150ms;
+  transition: background-color var(--ease), transform var(--ease), box-shadow var(--ease);
 }
 .completion-toggle::before {
   content: '';
@@ -50,7 +50,7 @@
 .completion-toggle:not(:disabled):active { transform: none; box-shadow: var(--shadow-hard-active); }
 .completion-toggle:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .completion-toggle:disabled { cursor: not-allowed; opacity: 1; }
-.completion-toggle[aria-pressed='true'] .completion-toggle__icon svg { animation: completion-check-in 180ms ease-out; }
+.completion-toggle[aria-pressed='true'] .completion-toggle__icon svg { animation: completion-check-in var(--ease); }
 .completion-toggle[aria-pressed='true']::after {
   content: '';
   position: absolute;
@@ -58,7 +58,7 @@
   border: 2px solid var(--color-ink);
   border-radius: inherit;
   pointer-events: none;
-  animation: completion-ring 180ms ease-out both;
+  animation: completion-ring var(--ease) both;
 }
 @keyframes completion-check-in { from { transform: scale(.6); } to { transform: scale(1); } }
 @keyframes completion-ring { from { transform: scale(1); opacity: .6; } to { transform: scale(1.15); opacity: 0; } }

@@ -60,10 +60,14 @@ export default function ProjectsView({
             key={project.id}
             className={`project-solid-card label-theme-${color} ${projectStatus(project)==='done'?'is-done':''}`}
           >
-<div className="section-row">
+<div className="section-row project-card-head">
 <span className="project-icon">
-<FolderKanban size={18} />
+<FolderKanban size={22} />
 </span>
+{projectStatus(project)==='waiting'?<StatusBadge value="waiting"/>:<span className="project-status">
+  {projectStatus(project)==='done'&&<Check size={14} aria-hidden="true"/>}
+  {PROJECT_STATUS_LABELS[projectStatus(project)]||PROJECT_STATUS_LABELS.running}
+</span>}
 <Popover align="end" className="project-menu" accessibleLabel={vi.generated.ProjectsView_56_2(project.name)} label={<MoreHorizontal size={20} />}>
 <button role="menuitem" onClick={() => setProjectEditing(project)}>
 <Pencil size={16} />{vi.generated.ProjectsView_58_3}</button>
@@ -73,14 +77,14 @@ export default function ProjectsView({
 <Trash2 size={16} />{vi.generated.ProjectsView_62_6}</button>
 </Popover>
 </div>
-{projectStatus(project)==='waiting'?<StatusBadge value="waiting"/>:<span className="project-status">
-  {projectStatus(project)==='done'&&<Check size={14} aria-hidden="true"/>}
-  {PROJECT_STATUS_LABELS[projectStatus(project)]||PROJECT_STATUS_LABELS.running}
-</span>}
+<div className="project-card-copy">
 <h3>{project.name}</h3>
 <p>{project.description || vi.generated.ProjectsView_70_7}</p>
+</div>
+<div className="project-card-summary">
 <ProgressBar value={projectProgress(data.tasks, project.id)} />
 <p>{count}{vi.generated.ProjectsView_72_8}{project.dueDate ? formatDate(project.dueDate) : vi.generated.ProjectsView_72_9}</p>
+</div>
 <div className="project-card-actions">
 <Button variant="secondary" onClick={() => {
                 changeParam('projectId', project.id)
